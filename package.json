@@ -1,0 +1,8 @@
+{
+  "name": "my-skill-buffet",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "sync": "node skills/create-design-language/scripts/sync_skill.mjs"
+  }
+}

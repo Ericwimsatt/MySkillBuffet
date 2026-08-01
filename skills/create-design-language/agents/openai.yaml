@@ -1,0 +1,4 @@
+interface:
+  display_name: "Create Design Language"
+  short_description: "Generate eight visual design directions"
+  default_prompt: "Use $create-design-language to generate an eight-theme design language exploration."
