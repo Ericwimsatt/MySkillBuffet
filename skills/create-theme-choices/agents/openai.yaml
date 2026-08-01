@@ -1,0 +1,4 @@
+interface:
+  display_name: "Create Theme Choices"
+  short_description: "Generate eight visual design directions"
+  default_prompt: "Use $create-theme-choices to generate an eight-theme theme choice exploration."

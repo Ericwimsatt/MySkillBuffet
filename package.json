@@ -3,6 +3,6 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "sync": "node skills/create-design-language/scripts/sync_skill.mjs"
+    "sync": "node skills/create-theme-choices/scripts/sync_skill.mjs"
   }
 }

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Copy the bundled design-language showcase into a project."""
+"""Copy the bundled theme-choice showcase into a project."""
 from pathlib import Path
 import argparse, shutil
 ROOT = Path(__file__).resolve().parents[1]
@@ -11,7 +11,7 @@ def main():
     target = dest / 'index.html'
     if target.exists() and not args.force: raise SystemExit(f'Refusing to overwrite {target}; pass --force')
     shutil.copy2(ROOT / 'assets/templates/index.html', target)
-    asset_dest = dest / 'assets/design-language'; asset_dest.mkdir(parents=True, exist_ok=True)
+    asset_dest = dest / 'assets/theme-choices'; asset_dest.mkdir(parents=True, exist_ok=True)
     for source in (ROOT / 'assets/images').iterdir():
         if source.is_file(): shutil.copy2(source, asset_dest / source.name)
     print(f'Created {target}'); print(f'Copied reusable artwork to {asset_dest}')
