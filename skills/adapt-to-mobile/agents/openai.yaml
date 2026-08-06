@@ -1,0 +1,7 @@
+interface:
+  display_name: "Adapt to Mobile"
+  short_description: "Adapt desktop interfaces for coherent phone layouts"
+  default_prompt: "Use $adapt-to-mobile to adapt this existing interface for phones while preserving its visual identity and core task flow."
+
+policy:
+  allow_implicit_invocation: true
