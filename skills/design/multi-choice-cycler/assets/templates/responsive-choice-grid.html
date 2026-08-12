@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Responsive choice grid</title>
+  <style>
+    :root { font-family: ui-sans-serif, system-ui, sans-serif; color: #f5f5f5; background: #151515; }
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 1rem; }
+    .choice-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin-bottom: 1rem; }
+    .choice-toolbar button, .choice-card button { min-height: 2.25rem; border: 1px solid #666; border-radius: .35rem; background: #222; color: inherit; padding: .45rem .7rem; cursor: pointer; }
+    .choice-toolbar button:focus-visible, .choice-card button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+    .choice-count { margin-left: auto; color: #aaa; font-size: .85rem; }
+    .choice-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: 1rem; }
+    .choice-card { position: relative; min-width: 0; border: 1px solid #444; border-radius: .75rem; background: #202020; padding: 1rem; }
+    .choice-card.is-minimized { min-height: 4rem; }
+    .choice-card.is-minimized > :not(.choice-card-heading) { display: none; }
+    .choice-card.is-discarded { display: none; }
+    .choice-card-heading { display: flex; align-items: start; justify-content: space-between; gap: .75rem; }
+    .choice-card-heading h2 { margin: 0; font-size: 1rem; }
+    .choice-card-actions { display: flex; gap: .3rem; flex-shrink: 0; }
+    .choice-card-actions button { min-height: 1.8rem; padding: .25rem .45rem; font-size: .75rem; }
+    .choice-carousel-controls { display: none; gap: .5rem; margin-top: .75rem; }
+    .is-carousel { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: .75rem; }
+    .is-carousel .choice-card { flex: 0 0 min(86vw, 28rem); scroll-snap-align: start; }
+    .is-carousel + .choice-carousel-controls { display: flex; }
+  </style>
+</head>
+<body>
+  <div class="choice-toolbar" aria-label="Choice controls">
+    <button type="button" data-reset>Restore all</button>
+    <span class="choice-count" data-count aria-live="polite"></span>
+  </div>
+  <section class="choice-grid" data-choice-grid aria-label="Options">
+    <!-- Duplicate or replace cards. Keep each card's data-choice-id unique. -->
+    <article class="choice-card" data-choice-id="example">
+      <div class="choice-card-heading">
+        <h2>Example choice</h2>
+        <div class="choice-card-actions">
+          <button type="button" data-minimize>Minimize</button>
+          <button type="button" data-discard>Discard</button>
+        </div>
+      </div>
+      <p>Replace this content with a component, design-system alternative, or other compact option.</p>
+    </article>
+  </section>
+  <div class="choice-carousel-controls">
+    <button type="button" data-carousel-prev>← Previous</button>
+    <button type="button" data-carousel-next>Next →</button>
+  </div>
+
+  <script>
+    const grid = document.querySelector('[data-choice-grid]');
+    const cards = [...grid.querySelectorAll('[data-choice-id]')];
+    const count = document.querySelector('[data-count]');
+    const state = new Map(cards.map(card => [card.dataset.choiceId, { minimized: false, discarded: false }]));
+
+    function updateDensity() {
+      grid.classList.remove('is-carousel');
+      // Measure the normal responsive grid, then switch if it exceeds half the viewport.
+      const tooTall = grid.scrollHeight > window.innerHeight * .5;
+      grid.classList.toggle('is-carousel', tooTall);
+    }
+
+    function updateCard(card) {
+      const cardState = state.get(card.dataset.choiceId);
+      card.classList.toggle('is-minimized', cardState.minimized);
+      card.classList.toggle('is-discarded', cardState.discarded);
+      card.querySelector('[data-minimize]').textContent = cardState.minimized ? 'Expand' : 'Minimize';
+    }
+
+    function update() {
+      cards.forEach(updateCard);
+      const active = cards.filter(card => !state.get(card.dataset.choiceId).discarded).length;
+      count.textContent = `${active} active / ${cards.length} total`;
+      requestAnimationFrame(updateDensity);
+    }
+
+    cards.forEach(card => {
+      card.querySelector('[data-minimize]').addEventListener('click', () => {
+        const cardState = state.get(card.dataset.choiceId);
+        cardState.minimized = !cardState.minimized;
+        update();
+      });
+      card.querySelector('[data-discard]').addEventListener('click', () => {
+        state.get(card.dataset.choiceId).discarded = true;
+        update();
+      });
+    });
+    document.querySelector('[data-reset]').addEventListener('click', () => {
+      state.forEach(cardState => { cardState.minimized = false; cardState.discarded = false; });
+      update();
+    });
+    document.querySelector('[data-carousel-prev]').addEventListener('click', () => grid.scrollBy({ left: -grid.clientWidth * .85, behavior: 'smooth' }));
+    document.querySelector('[data-carousel-next]').addEventListener('click', () => grid.scrollBy({ left: grid.clientWidth * .85, behavior: 'smooth' }));
+    window.addEventListener('resize', updateDensity);
+    update();
+  </script>
+</body>
+</html>

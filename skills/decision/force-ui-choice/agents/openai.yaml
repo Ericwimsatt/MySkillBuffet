@@ -1,0 +1,7 @@
+interface:
+  display_name: "Force UI Choice"
+  short_description: "Generate diverse UI directions for comparison"
+  default_prompt: "Use $force-ui-choice to generate and compare genuinely different UI directions."
+
+policy:
+  allow_implicit_invocation: false

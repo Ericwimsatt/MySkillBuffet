@@ -1,0 +1,7 @@
+interface:
+  display_name: "System Design"
+  short_description: "Compare viable architectures with prior art"
+  default_prompt: "Use $system-design to compare viable architectures for this problem."
+
+policy:
+  allow_implicit_invocation: false

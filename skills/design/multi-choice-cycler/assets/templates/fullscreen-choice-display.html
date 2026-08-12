@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Choice display</title>
+  <style>
+    :root { color-scheme: dark; font-family: ui-sans-serif, system-ui, sans-serif; }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; min-height: 100%; background: #101010; color: #fff; }
+    body { overflow-x: hidden; }
+    .choice-display-stage { min-height: 100svh; }
+    .choice-panel { min-height: 100svh; display: none; }
+    .choice-panel.is-active { display: block; }
+    .choice-frame { display: block; width: 100%; height: 100svh; border: 0; }
+    .choice-display-chrome {
+      position: fixed;
+      z-index: 2147483647;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: .55rem;
+      min-height: 2.25rem;
+      padding: .35rem .7rem calc(.35rem + env(safe-area-inset-bottom));
+      background: #000;
+      color: #fff;
+      font-size: .75rem;
+      line-height: 1;
+    }
+    .choice-display-chrome button {
+      min-width: 2rem;
+      min-height: 1.8rem;
+      border: 1px solid #555;
+      border-radius: .2rem;
+      background: transparent;
+      color: inherit;
+      cursor: pointer;
+      font: inherit;
+    }
+    .choice-display-chrome button:hover,
+    .choice-display-chrome button:focus-visible { background: #fff; color: #000; outline: 2px solid #fff; outline-offset: 2px; }
+    .choice-display-position { min-width: 4.5rem; text-align: center; }
+    @media (prefers-reduced-motion: no-preference) {
+      .choice-panel.is-active { animation: choice-in .18s ease-out; }
+      @keyframes choice-in { from { opacity: .35; } to { opacity: 1; } }
+    }
+  </style>
+</head>
+<body>
+  <!-- Keep every full-screen option inside this stage. Do not put choice chrome here. -->
+  <main id="choice-display-stage" class="choice-display-stage" aria-live="off"></main>
+
+  <!-- Body-level chrome: intentionally outside the landing-page content flow. -->
+  <nav class="choice-display-chrome" aria-label="Choice navigation">
+    <button type="button" data-choice-prev aria-label="Previous choice">←</button>
+    <span class="choice-display-position" data-choice-position aria-live="polite">1 / 0</span>
+    <button type="button" data-choice-next aria-label="Next choice">→</button>
+  </nav>
+
+  <script>
+    // Point each record at a standalone HTML page. Keep these files usable directly too.
+    const choices = [
+      { id: 'example', title: 'Example choice', src: './landing-pages/example.html' }
+    ];
+
+    const stage = document.querySelector('#choice-display-stage');
+    const position = document.querySelector('[data-choice-position]');
+    let activeIndex = 0;
+
+    function renderChoice(choice, index) {
+      const panel = document.createElement('section');
+      panel.className = 'choice-panel';
+      panel.dataset.choiceId = choice.id || `choice-${index + 1}`;
+      panel.setAttribute('aria-label', choice.title || `Choice ${index + 1}`);
+      if (choice.src) {
+        const frame = document.createElement('iframe');
+        frame.className = 'choice-frame';
+        frame.src = choice.src;
+        frame.title = choice.title || `Choice ${index + 1}`;
+        frame.loading = index === 0 ? 'eager' : 'lazy';
+        panel.appendChild(frame);
+      } else {
+        panel.innerHTML = choice.html || '';
+      }
+      return panel;
+    }
+
+    function showChoice(index, updateUrl = true) {
+      if (!choices.length) return;
+      activeIndex = (index + choices.length) % choices.length;
+      [...stage.children].forEach((panel, panelIndex) => {
+        const active = panelIndex === activeIndex;
+        panel.classList.toggle('is-active', active);
+        panel.setAttribute('aria-hidden', String(!active));
+      });
+      position.textContent = `${activeIndex + 1} / ${choices.length}`;
+      if (updateUrl) history.replaceState(null, '', `#${encodeURIComponent(choices[activeIndex].id)}`);
+    }
+
+    function cycle(delta) { showChoice(activeIndex + delta); }
+    choices.forEach((choice, index) => stage.appendChild(renderChoice(choice, index)));
+    const hashId = decodeURIComponent(location.hash.slice(1));
+    const hashIndex = choices.findIndex(choice => choice.id === hashId);
+    showChoice(hashIndex >= 0 ? hashIndex : 0, false);
+
+    document.querySelector('[data-choice-prev]').addEventListener('click', () => cycle(-1));
+    document.querySelector('[data-choice-next]').addEventListener('click', () => cycle(1));
+    document.addEventListener('keydown', event => {
+      if (event.target.matches('input, textarea, select, [contenteditable="true"]')) return;
+      if (event.key === 'h' || event.key === 'ArrowLeft') cycle(-1);
+      if (event.key === 'l' || event.key === 'ArrowRight') cycle(1);
+      if (event.key === 'Home') showChoice(0);
+      if (event.key === 'End') showChoice(choices.length - 1);
+    });
+  </script>
+</body>
+</html>

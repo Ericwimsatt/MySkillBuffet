@@ -1,0 +1,7 @@
+interface:
+  display_name: "Decision"
+  short_description: "Explore and compare viable choices"
+  default_prompt: "Use $decision to explore this problem and show me a recommended set of alternatives."
+
+policy:
+  allow_implicit_invocation: true

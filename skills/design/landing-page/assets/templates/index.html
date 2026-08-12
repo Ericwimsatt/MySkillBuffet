@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Landing-page exploration starter</title>
+  <style>
+    :root { color-scheme: dark; font-family: ui-sans-serif, system-ui, sans-serif; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #0d0f13; color: #f6f2ea; }
+    main { min-height: 100svh; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(16rem, .9fr); gap: 2rem; align-items: center; padding: clamp(2rem, 7vw, 7rem); background: linear-gradient(115deg, #15171d 0%, #0d0f13 58%); }
+    .eyebrow { color: #b6f36a; font-size: .75rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+    h1 { max-width: 9ch; margin: .5rem 0 1rem; font-size: clamp(3rem, 9vw, 8rem); line-height: .88; letter-spacing: -.07em; }
+    p { max-width: 42rem; color: #b8b5bd; line-height: 1.6; }
+    .actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 2rem; }
+    a { display: inline-block; border: 1px solid #b6f36a; border-radius: 999px; padding: .8rem 1.1rem; color: #10130c; background: #b6f36a; font-weight: 750; text-decoration: none; }
+    a.secondary { border-color: #353944; color: #f6f2ea; background: transparent; }
+    .artifact { min-height: 24rem; display: grid; place-items: center; border: 1px solid #353944; border-radius: 1.5rem; background: url('assets/theme-choices/hero-aurora.svg') center/cover, #1d2028; overflow: hidden; }
+    .artifact img { width: min(70%, 22rem); max-height: 20rem; object-fit: contain; }
+    @media (max-width: 760px) { main { grid-template-columns: 1fr; padding: 2rem 1.25rem 5rem; } .artifact { min-height: 16rem; } }
+  </style>
+</head>
+<body>
+  <!-- This file is a standalone starter page. The consuming agent should replace its content, not wrap it in the viewer. -->
+  <main>
+    <section>
+      <div class="eyebrow">Landing-page direction / starter</div>
+      <h1>Make the next move visible.</h1>
+      <p>Replace this copy with the selected direction’s product story, proof, and primary action. Keep the page independently loadable when it becomes a final option.</p>
+      <div class="actions"><a href="#proof">Primary action</a><a class="secondary" href="#proof">See the proof</a></div>
+    </section>
+    <section class="artifact" id="proof" aria-label="Product artifact preview"><img src="assets/theme-choices/cutout-orbit.svg" alt="Abstract orbit artwork"></section>
+  </main>
+</body>
+</html>

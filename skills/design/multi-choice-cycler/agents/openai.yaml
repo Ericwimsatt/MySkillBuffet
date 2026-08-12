@@ -1,0 +1,7 @@
+interface:
+  display_name: "Multi-Choice Cycler"
+  short_description: "Display and compare multiple options"
+  default_prompt: "Use $multi-choice-cycler to display these alternatives with accessible cycling, minimization, and density controls."
+
+policy:
+  allow_implicit_invocation: true

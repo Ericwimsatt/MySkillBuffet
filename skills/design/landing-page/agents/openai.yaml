@@ -1,0 +1,4 @@
+interface:
+  display_name: "Landing Page"
+  short_description: "Create distinct landing-page directions"
+  default_prompt: "Use $landing-page to create standalone landing-page directions from this FORCE_UI_CHOICE."

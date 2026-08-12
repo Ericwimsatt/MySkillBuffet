@@ -1,0 +1,7 @@
+interface:
+  display_name: "General Decision"
+  short_description: "Explore diverse general-purpose options"
+  default_prompt: "Use $general to explore diverse viable options for this decision."
+
+policy:
+  allow_implicit_invocation: false
