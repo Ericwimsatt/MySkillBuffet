@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>A short walk after rain</title>
+  <script defer src="options.js"></script>
+  <script defer src="preview.js"></script>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--paper, #f5f7f3);
+      color: var(--ink, #292922);
+      font: var(--body-weight, 400) var(--body-size, 18px)/var(--leading, 1.55) var(--body, sans-serif);
+    }
+    header, main {
+      max-width: 1060px;
+      margin-inline: auto;
+      padding-inline: clamp(20px, 6vw, 80px);
+    }
+    header { padding-block: 24px; }
+    header p { margin: 0; padding-bottom: 14px; border-bottom: 1px solid currentColor; }
+    main { padding-block: clamp(30px, 6vw, 80px); }
+    h1, h2 { font-family: var(--heading, Georgia); font-weight: var(--heading-weight, 700); }
+    h1 {
+      max-width: 13ch;
+      margin: 0 0 0.35em;
+      color: var(--accent, #8c3d2c);
+      font-size: min(var(--title-size, 64px), max(30px, 11vw));
+      line-height: 1.02;
+      letter-spacing: -0.03em;
+      text-wrap: balance;
+    }
+    h2 { margin-block: 0 0.4em; font-size: 1.4em; }
+    p { max-width: 58ch; margin: 0 0 1em; }
+    .lead { font-size: 1.14em; }
+    .note { margin-top: 32px; padding-top: 24px; border-top: 1px solid currentColor; }
+    @media (min-width: 720px) {
+      [data-layout="column"] main { max-width: 780px; }
+      [data-layout="split"] main {
+        display: grid;
+        grid-template-columns: 1.3fr 1fr;
+        gap: 48px;
+      }
+      [data-layout="split"] .note { margin: 12px 0 0; }
+    }
+  </style>
+</head>
+<body>
+  <header><p>Field Notes</p></header>
+  <main>
+    <article>
+      <h1>A short walk after rain</h1>
+      <p class="lead">The streets are quietest before the cafés open. Take the long way to the river.</p>
+      <p>Start at the old station and follow the canal past the brick warehouses. At the footbridge, turn toward the water. The last stretch runs under a row of plane trees.</p>
+    </article>
+    <aside class="note">
+      <h2>Along the way</h2>
+      <p>Look for the marks where the flood reached the station wall. The bronze plaque below them shows how far the city once extended.</p>
+    </aside>
+  </main>
+</body>
+</html>

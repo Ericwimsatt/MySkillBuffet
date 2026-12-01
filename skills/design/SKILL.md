@@ -11,6 +11,7 @@ Use this skill as the entry point for visual design work. Route to the narrowest
 
 - For selecting a diverse set of UI directions from a matrix, invoke `$decision` and classify the request as UI.
 - For creating a brand-new landing-page direction or implementing selected directions, invoke `$landing-page`.
+- For visually comparing alternatives side by side or mixing layout, palette, and typography in a live preview, invoke `$design-chooser`.
 - For displaying multiple full-screen or component-level options, invoke `$multi-choice-cycler`.
 - For adapting an existing desktop interface or design to phones, invoke `$adapt-to-mobile`.
 - If the user wants exploration and mobile adaptation, use `$decision` for the UI choice, then `$landing-page`, then `$adapt-to-mobile`.
@@ -21,6 +22,7 @@ Do not duplicate the child skills’ detailed workflows here. Pass through the u
 ## Examples
 
 - “Give me eight directions for this new landing page” → `$decision` (UI), then `$landing-page`
+- “Let me try different layouts and fonts together and compare my favorites” → `$design-chooser`
 - “Show me several component alternatives” → `$multi-choice-cycler`
 - “Make this dashboard work well on mobile” → `$adapt-to-mobile`
 - “Explore a few directions, then make the chosen one responsive” → `$decision` (UI), `$landing-page`, followed by `$adapt-to-mobile`
